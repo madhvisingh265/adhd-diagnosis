@@ -12,7 +12,26 @@ This repo takes two approaches to that question on the same dataset, and evaluat
 ![Results](deep_learning/results/cv_results.png)
 
 ## Dataset
-[EEG data for ADHD / Control children](https://ieee-dataport.org/open-access/eeg-data-adhd-control-children) (Motie Nasrabadi et al., IEEE DataPort). **121 children aged 7–12** (61 ADHD, 60 controls), **19 electrodes** (10-20 system), 128 Hz. Recorded during a visual attention task: counting characters in pictures. The original `.mat` files are in [`archive/`](archive).
+[EEG data for ADHD / Control children](https://ieee-dataport.org/open-access/eeg-data-adhd-control-children) (Motie Nasrabadi et al., IEEE DataPort), **DOI [10.21227/rzfh-zn36](https://dx.doi.org/10.21227/rzfh-zn36)**. **121 children aged 7–12** (61 ADHD, 60 controls), **19 electrodes** (10-20 system), 128 Hz. Recorded during a visual attention task: counting characters in pictures. The original `.mat` files are in [`archive/`](archive).
+
+### Dataset citation and licence
+
+> Ali Motie Nasrabadi, Armin Allahverdy, Mehdi Samavati, Mohammad Reza Mohammadi,
+> "EEG data for ADHD / Control children", IEEE Dataport, 10 June 2020,
+> doi: [10.21227/rzfh-zn36](https://dx.doi.org/10.21227/rzfh-zn36)
+
+The dataset is published under the **[Creative Commons Attribution 4.0 International licence
+(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)**. It is reused here under that
+licence, with attribution as above.
+
+**What is reused, and what was changed.** The `.mat` recordings in [`archive/`](archive) are
+redistributed unmodified from the source dataset. Everything derived from them in this
+repository — the filtering and windowing in [`deep_learning/data.py`](deep_learning/data.py),
+the extracted features in `features(2023)106676.csv`, the model code and all results — is my
+own work built on top of that data, and is not endorsed by the dataset's authors.
+
+CC BY 4.0 permits this reuse, including commercial use, provided the attribution above is
+retained and changes are indicated, as they are here.
 
 ## Approach 1: EEGNet + LSTM
 **Why this architecture:** EEGNet (Lawhern et al., 2018) is a compact CNN designed for EEG. Its first layer learns frequency filters, similar to the theta and beta bands clinicians look at. Its second layer learns which electrodes matter for each filter. We pass EEGNet's output over time to an **LSTM**, so the model also learns how activity changes across the 2-second window. The whole model has only **7,874 parameters**, which suits a dataset of 121 people.
