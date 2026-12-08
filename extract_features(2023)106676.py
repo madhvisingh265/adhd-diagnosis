@@ -7,7 +7,10 @@ from helpers.python.extraction_pipe import extract_info
 
 eng = matlab.engine.start_matlab()
 eng.clear(nargout=0)
-eng.addpath(r'/Users/satvik/Documents/projects/adhd/helpers/matlab', nargout=0)
+import os
+# Resolve the MATLAB helpers relative to this file so the script runs on any machine.
+HELPERS = os.path.join(os.path.dirname(os.path.abspath(__file__)) if '__file__' in dir() else os.getcwd(), 'helpers', 'matlab')
+eng.addpath(HELPERS, nargout=0)
 print("MATLAB started. Test sqrt(16):", eng.sqrt(16.0))
 
 adhd_dir1 = "data/ADHD_part1"

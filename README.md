@@ -69,4 +69,15 @@ Each channel is split into intrinsic frequency modes with **EMD, EWT and VMD** (
 - This is a **research screening aid, not a diagnostic tool.**
 
 ---
-Built by **Madhvi Singh** · [LinkedIn](https://linkedin.com/in/madhvi-singh265)
+
+## Credits
+
+This was collaborative work, not a solo project.
+
+- **Madhvi Singh** — [LinkedIn](https://linkedin.com/in/madhvi-singh265) · [GitHub](https://github.com/madhvisingh265)
+- **Satvik** — collaborator
+
+Approach 2 — the MATLAB signal-decomposition and feature-extraction path in
+[`helpers/matlab`](helpers/matlab) and `extract_features(2023)106676.*` — was developed and
+run as part of that collaboration. The division of work between us is not documented commit
+by commit, so neither of us is presented here as the sole author of the project.
